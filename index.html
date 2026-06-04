@@ -1,152 +1,333 @@
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal Edukasi Pancasila</title>
+  <title>Dashboard Edukasi Pancasila</title>
   <style>
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
     body {
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f8f9fa;
+      background-color: #f4f6f9;
       color: #333;
-      line-height: 1.6;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
     }
-    header {
-      background: linear-gradient(135deg, #d32f2f 0%, #b71c1c 100%);
-      color: white;
-      padding: 40px 20px;
-      text-align: center;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    }
-    header h1 {
-      margin: 0;
-      font-size: 2.5rem;
-      letter-spacing: 1px;
-    }
-    header p {
-      margin: 10px 0 0 0;
-      font-size: 1.1rem;
-      opacity: 0.9;
-    }
-    .container {
-      max-width: 1200px;
-      margin: 30px auto;
-      padding: 0 20px;
-    }
-    /* Layout berbasis tabel standar agar kompatibel di semua browser */
-    .row {
-      display: table;
-      width: 100%;
-      table-layout: fixed;
-    }
-    .main-content {
-      display: table-cell;
-      width: 70%;
-      padding-right: 25px;
-      vertical-align: top;
-    }
+
+    /* --- SIDEBAR LEFT --- */
     .sidebar {
-      display: table-cell;
-      width: 30%;
-      vertical-align: top;
+      width: 260px;
+      background-color: #1a1a2e;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      transition: all 0.3s ease;
     }
+    .sidebar-brand {
+      padding: 24px 20px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      background-color: #d32f2f;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+    .sidebar-menu {
+      list-style: none;
+      padding: 15px 0;
+      flex-grow: 1;
+    }
+    .sidebar-menu li {
+      padding: 12px 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      transition: background 0.2s, border-left 0.2s;
+      border-left: 4px solid transparent;
+      font-size: 0.95rem;
+      color: #b8b9ce;
+    }
+    .sidebar-menu li:hover {
+      background-color: #24243e;
+      color: #fff;
+    }
+    .sidebar-menu li.active {
+      background-color: #2a2a4a;
+      color: #fff;
+      border-left: 4px solid #d32f2f;
+      font-weight: 600;
+    }
+    .sidebar-footer {
+      padding: 15px 20px;
+      font-size: 0.8rem;
+      color: #6c757d;
+      border-top: 1px solid #24243e;
+      text-align: center;
+    }
+
+    /* --- MAIN CONTENT RIGHT --- */
+    .main-container {
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+    }
+    .topbar {
+      background-color: #fff;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      padding: 0 30px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+      border-bottom: 1px solid #eef2f5;
+    }
+    .topbar h2 {
+      font-size: 1.4rem;
+      color: #495057;
+    }
+    .content-body {
+      padding: 30px;
+      flex-grow: 1;
+      overflow-y: auto;
+    }
+
+    /* --- PANEL HALAMAN --- */
+    .page-panel {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+    .page-panel.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* --- KOMPONEN KARTU KONTEN --- */
     .card {
-      background: white;
+      background: #fff;
       padding: 30px;
       border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
       margin-bottom: 25px;
+      border: 1px solid #eef2f5;
     }
-    .card h2 {
-      color: #b71c1c;
-      margin-top: 0;
-      border-bottom: 2px solid #f8f9fa;
-      padding-bottom: 10px;
-    }
-    .sidebar-box {
-      background: white;
-      padding: 20px;
-      border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-      border-top: 4px solid #d32f2f;
-    }
-    .sidebar-box h3 {
-      margin-top: 0;
-      color: #333;
-      text-align: center;
-      font-size: 1.2rem;
+    .card h3 {
       margin-bottom: 15px;
+      color: #1a1a2e;
+      font-size: 1.3rem;
+    }
+    .card p {
+      line-height: 1.7;
+      color: #626262;
+      margin-bottom: 15px;
+    }
+
+    /* --- KANDUNGAN FRAME KUIS --- */
+    .quiz-frame-container {
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      overflow: hidden;
+      border: 1px solid #eef2f5;
     }
     iframe {
       width: 100%;
-      height: 650px;
-      border: 1px solid #e0e0e0;
-      border-radius: 6px;
-      background: #ffffff;
+      height: 700px;
+      border: none;
+      display: block;
     }
-    footer {
+
+    /* --- HALAMAN HASIL KUIS --- */
+    .result-box {
       text-align: center;
-      padding: 20px;
-      background: #333;
-      color: white;
-      margin-top: 50px;
-      font-size: 0.9rem;
+      padding: 40px 20px;
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid #eef2f5;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
     }
-    
-    /* Otomatis responsif saat dibuka di HP */
-    @media (max-width: 800px) {
-      .main-content, .sidebar {
-        display: block;
-        width: 100%;
-        padding-right: 0;
+    .result-placeholder {
+      color: #adb5bd;
+      font-style: italic;
+    }
+    .score-badge {
+      display: inline-block;
+      padding: 20px 40px;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border-radius: 50px;
+      font-size: 2rem;
+      font-weight: bold;
+      margin: 20px 0;
+      border: 2px dashed #a5d6a7;
+    }
+
+    /* RESPONSIVE LAYOUT */
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
       }
       .sidebar {
-        margin-top: 30px;
+        width: 100%;
+        height: auto;
+      }
+      .sidebar-menu {
+        display: flex;
+        flex-wrap: wrap;
+        padding: 5px 0;
+      }
+      .sidebar-menu li {
+        padding: 10px 15px;
+        font-size: 0.85rem;
+      }
+      .sidebar-brand {
+        padding: 15px;
+      }
+      .sidebar-footer {
+        display: none;
       }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>Portal Wawasan Kebangsaan</h1>
-    <p>Media Pembelajaran Pembudayaan Nilai-Nilai Pancasila</p>
-  </header>
-
-  <div class="container">
-    <div class="row">
-      
-      <div class="main-content">
-        <div class="card">
-          <h2>Pancasila Sebagai Dasar Negara</h2>
-          <p>Pancasila merupakan landasan ideologis, falsafah hidup, dan dasar negara bagi Bangsa Indonesia. Diperkenalkan pertama kali oleh Ir. Soekarno pada sidang BPUPKI tanggal 1 Juni 1945, Pancasila merangkum lima nilai universal yang menjadi pedoman dalam berbangsa dan bernegara.</p>
-          <p>Kelima sila tersebut melingkupi nilai ketuhanan, kemanusiaan, persatuan, kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan, serta keadilan sosial bagi seluruh rakyat Indonesia.</p>
-        </div>
-        
-        <div class="card">
-          <h2>Mengapa Uji Wawasan Itu Penting?</h2>
-          <p>Memahami Pancasila tidak sekadar menghafal teksnya, melainkan menginternalisasi makna terdalam dari setiap lambang dan butir pengamalannya. Melalui kuis interaktif, kita dapat mengukur sejauh mana pemahaman literasi kebangsaan kita di era digital ini.</p>
-        </div>
-      </div>
-      
-      <div class="sidebar">
-        <div class="sidebar-box">
-          <h3>Kuis Wawasan Pancasila</h3>
-          <iframe src="https://script.google.com/macros/s/AKfycbzu5yquWJuLW34b3nTOZbBHcpFB03nTap-ErxdbrgMijuwSfWAR7gbOvhk4haWkUJzH/exec" scrolling="auto" allowfullscreen></iframe>
-        </div>
-      </div>
-      
+  <!-- SIDEBAR KIRI (SET BAR) -->
+  <div class="sidebar">
+    <div class="sidebar-brand">
+      Sistem Pancasila
+    </div>
+    <ul class="sidebar-menu">
+      <li class="menu-item active" onclick="bukaHalaman('beranda', this)">
+        <span>🏠 Beranda Utama</span>
+      </li>
+      <li class="menu-item" onclick="bukaHalaman('materi', this)">
+        <span>📖 Materi Pembelajaran</span>
+      </li>
+      <li class="menu-item" onclick="bukaHalaman('kuis', this)">
+        <span>📝 Mulai Kuis Interaktif</span>
+      </li>
+      <li class="menu-item" id="menu-hasil" onclick="bukaHalaman('hasil', this)">
+        <span>📊 Hasil Evaluasi Kuis</span>
+      </li>
+    </ul>
+    <div class="sidebar-footer">
+      &copy; 2026 Admin Dashboard
     </div>
   </div>
 
-  <footer>
-    <p>&copy; 2026 Portal Edukasi Pancasila. Hosted 100% Free on GitHub Pages.</p>
-  </footer>
+  <!-- AREA KONTEN UTAMA KANAN -->
+  <div class="main-container">
+    <div class="topbar">
+      <h2 id="page-title">Beranda Utama</h2>
+    </div>
 
+    <div class="content-body">
+      
+      <!-- Halaman 1: Beranda -->
+      <div id="page-beranda" class="page-panel active">
+        <div class="card">
+          <h3>Selamat Datang di Portal Edukasi</h3>
+          <p>Ini adalah website dashboard pembelajaran interaktif berbasis web untuk menanamkan wawasan kebangsaan. Anda dapat bernavigasi menggunakan menu bar di sebelah kiri untuk melihat materi, mengisi kuis, atau mengecek perolehan hasil pengerjaan Anda.</p>
+        </div>
+        <div class="card">
+          <h3>Statistik Pengguna</h3>
+          <p>Gunakan menu "Mulai Kuis Interaktif" untuk menguji pemahaman Anda. Begitu Anda selesai, riwayat penilaian otomatis terekam pada bilah evaluasi.</p>
+        </div>
+      </div>
+
+      <!-- Halaman 2: Materi Tambahan -->
+      <div id="page-materi" class="page-panel">
+        <div class="card">
+          <h3>Butir-Butir Pengalaman Pancasila</h3>
+          <p><strong>Sila 1: Ketuhanan Yang Maha Esa</strong><br>Mengembangkan sikap hormat menghormati dan bekerjasama antara pemeluk agama.</p>
+          <p><strong>Sila 2: Kemanusiaan yang Adil dan Beradab</strong><br>Mengakui persamaan derajat, persamaan hak, dan kewajiban asasi setiap manusia.</p>
+          <p><strong>Sila 3: Persatuan Indonesia</strong><br>Mampu menempatkan persatuan, kesatuan, serta kepentingan bangsa di atas kepentingan pribadi.</p>
+        </div>
+      </div>
+
+      <!-- Halaman 3: Tempat Kuis -->
+      <div id="page-kuis" class="page-panel">
+        <div class="quiz-frame-container">
+          <!-- Embed Google Apps Script Milik Anda -->
+          <iframe id="quizFrame" src="https://script.google.com/macros/s/AKfycbzu5yquWJuLW34b3nTOZbBHcpFB03nTap-ErxdbrgMijuwSfWAR7gbOvhk4haWkUJzH/exec"></iframe>
+        </div>
+      </div>
+
+      <!-- Halaman 4: Hasil Kuis -->
+      <div id="page-hasil" class="page-panel">
+        <div class="result-box" id="resultBox">
+          <div class="result-placeholder" id="placeholderText">
+            <p>Anda belum mengerjakan kuis. Silakan menuju menu kuis di sidebar terlebih dahulu untuk melihat hasil evaluasi di sini.</p>
+          </div>
+          <div id="realResult" style="display: none;">
+            <h3>Selamat! Anda Telah Menyelesaikan Kuis</h3>
+            <div class="score-badge" id="displaySkor">0 / 0</div>
+            <p id="feedbackText">Tetap semangat belajar wawasan kebangsaan!</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MECHANISM SCRIPT DASHBOARD -->
+  <script>
+    // Fungsi Manajemen Navigasi Tab Sidebar
+    function bukaHalaman(pageId, element) {
+      // Sembunyikan seluruh halaman panel terlebih dahulu
+      const panels = document.querySelectorAll('.page-panel');
+      panels.forEach(panel => panel.classList.remove('active'));
+
+      // Nonaktifkan seluruh status aktif item menu sidebar
+      const menuItems = document.querySelectorAll('.menu-item');
+      menuItems.forEach(item => item.classList.remove('active'));
+
+      // Tampilkan panel halaman yang dipilih
+      document.getElementById('page-' + pageId).classList.add('active');
+
+      // Aktifkan menu sidebar yang diklik
+      element.classList.add('active');
+
+      // Ubah Judul Topbar secara dinamis
+      const titleMap = {
+        'beranda': 'Beranda Utama',
+        'materi': 'Materi Pembelajaran Pancasila',
+        'kuis': 'Lembar Kerja Kuis Interaktif',
+        'hasil': 'Hasil Evaluasi Kuis'
+      };
+      document.getElementById('page-title').innerText = titleMap[pageId];
+    }
+
+    // Sistem Pintar Mendengarkan Data Pengiriman Skor dari Google Apps Script iframe
+    window.addEventListener('message', function(event) {
+      // Menerima data evaluasi objek jika dikirim dari skrip kuis
+      if (event.data && event.data.type === 'QUIZ_SUBMITTED') {
+        const skor = event.data.skor;
+        const total = event.data.total;
+        
+        // Update tampilan halaman hasil secara real-time
+        document.getElementById('placeholderText').style.display = 'none';
+        document.getElementById('realResult').style.display = 'block';
+        document.getElementById('displaySkor').innerText = skor + " / " + total;
+        
+        // Berikan notifikasi visual di sidebar agar user tahu hasil sudah masuk
+        const menuHasil = document.getElementById('menu-hasil');
+        menuHasil.style.backgroundColor = '#2e7d32';
+        menuHasil.style.color = '#ffffff';
+        setTimeout(() => {
+          menuHasil.style.backgroundColor = '';
+          menuHasil.style.color = '';
+        }, 2000);
+      }
+    });
+  </script>
 </body>
 </html>
