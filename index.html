@@ -1,9 +1,9 @@
-<<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard Edukasi Pancasila</title>
+  <title>Dashboard Aplikasi Kuis Pancasila</title>
   <style>
     * {
       box-sizing: border-box;
@@ -16,53 +16,86 @@
       color: #333;
       display: flex;
       height: 100vh;
+      width: 100%;
       overflow: hidden;
     }
 
-    /* --- SIDEBAR LEFT --- */
+    /* --- SIDEBAR / SETBAR LEFT (FULL HEIGHT) --- */
     .sidebar {
-      width: 260px;
+      width: 300px;
       background-color: #1a1a2e;
       color: #fff;
       display: flex;
       flex-direction: column;
       flex-shrink: 0;
-      transition: all 0.3s ease;
+      height: 100vh;
+      border-right: 1px solid #252542;
     }
-    .sidebar-brand {
-      padding: 24px 20px;
-      font-size: 1.3rem;
+    .sidebar-brand-box {
+      padding: 25px 20px;
+      font-size: 1.4rem;
       font-weight: bold;
       background-color: #d32f2f;
       text-align: center;
       letter-spacing: 0.5px;
     }
-    .sidebar-menu {
+    .sidebar-menu-list {
       list-style: none;
       padding: 15px 0;
       flex-grow: 1;
+      overflow-y: auto;
     }
-    .sidebar-menu li {
-      padding: 12px 20px;
+    .menu-section-title {
+      padding: 10px 25px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #6c757d;
+      letter-spacing: 1px;
+      font-weight: bold;
+    }
+    .nav-item {
+      padding: 12px 25px;
       cursor: pointer;
       display: flex;
       align-items: center;
-      transition: background 0.2s, border-left 0.2s;
-      border-left: 4px solid transparent;
-      font-size: 0.95rem;
+      justify-content: space-between;
       color: #b8b9ce;
+      transition: all 0.2s ease;
+      font-size: 0.95rem;
     }
-    .sidebar-menu li:hover {
+    .nav-item:hover {
       background-color: #24243e;
       color: #fff;
     }
-    .sidebar-menu li.active {
+    .nav-item.active {
       background-color: #2a2a4a;
       color: #fff;
       border-left: 4px solid #d32f2f;
       font-weight: 600;
     }
-    .sidebar-footer {
+
+    /* --- KOTAK HASIL DI DALAM SETBAR --- */
+    .sidebar-result-box {
+      margin: 15px;
+      padding: 15px;
+      background-color: #111122;
+      border-radius: 6px;
+      border: 1px dashed #333352;
+    }
+    .sidebar-result-title {
+      font-size: 0.8rem;
+      color: #85859e;
+      margin-bottom: 8px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+    .sidebar-score {
+      font-size: 1.4rem;
+      color: #4caf50;
+      font-weight: bold;
+    }
+
+    .sidebar-footer-text {
       padding: 15px 20px;
       font-size: 0.8rem;
       color: #6c757d;
@@ -70,15 +103,16 @@
       text-align: center;
     }
 
-    /* --- MAIN CONTENT RIGHT --- */
-    .main-container {
+    /* --- CONTAINER KONTEN UTAMA RIGHT (FILL LAPTOP LINE) --- */
+    .content-container {
       flex-grow: 1;
       display: flex;
       flex-direction: column;
       height: 100%;
+      width: calc(100% - 300px);
       overflow: hidden;
     }
-    .topbar {
+    .top-navigation-bar {
       background-color: #fff;
       height: 70px;
       display: flex;
@@ -87,245 +121,249 @@
       box-shadow: 0 2px 4px rgba(0,0,0,0.04);
       border-bottom: 1px solid #eef2f5;
     }
-    .topbar h2 {
+    .top-navigation-bar h2 {
       font-size: 1.4rem;
       color: #495057;
     }
-    .content-body {
+    .view-panel-body {
       padding: 30px;
       flex-grow: 1;
       overflow-y: auto;
+      width: 100%;
     }
 
     /* --- PANEL HALAMAN --- */
-    .page-panel {
+    .page-view-panel {
       display: none;
-      animation: fadeIn 0.4s ease;
+      width: 100%;
     }
-    .page-panel.active {
+    .page-view-panel.active {
       display: block;
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
 
-    /* --- KOMPONEN KARTU KONTEN --- */
-    .card {
+    /* --- KARTU DESAIN MINIMALIS --- */
+    .content-card {
       background: #fff;
       padding: 30px;
       border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
       margin-bottom: 25px;
       border: 1px solid #eef2f5;
+      width: 100%;
     }
-    .card h3 {
+    .content-card h3 {
       margin-bottom: 15px;
       color: #1a1a2e;
       font-size: 1.3rem;
     }
-    .card p {
+    .content-card p {
       line-height: 1.7;
       color: #626262;
       margin-bottom: 15px;
     }
 
-    /* --- KANDUNGAN FRAME KUIS --- */
-    .quiz-frame-container {
+    /* --- WRAPPER IFRAME KUIS FULL-WIDTH --- */
+    .quiz-display-wrapper {
       background: #fff;
       border-radius: 8px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
       overflow: hidden;
       border: 1px solid #eef2f5;
+      width: 100%;
     }
     iframe {
       width: 100%;
-      height: 700px;
+      height: 750px;
       border: none;
       display: block;
     }
 
-    /* --- HALAMAN HASIL KUIS --- */
-    .result-box {
+    /* --- PANEL HASIL UTAMA --- */
+    .main-result-display {
       text-align: center;
       padding: 40px 20px;
       background: #fff;
       border-radius: 8px;
       border: 1px solid #eef2f5;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
     }
-    .result-placeholder {
-      color: #adb5bd;
-      font-style: italic;
-    }
-    .score-badge {
+    .score-badge-circle {
       display: inline-block;
       padding: 20px 40px;
       background: #e8f5e9;
       color: #2e7d32;
       border-radius: 50px;
-      font-size: 2rem;
+      font-size: 2.2rem;
       font-weight: bold;
       margin: 20px 0;
       border: 2px dashed #a5d6a7;
-    }
-
-    /* RESPONSIVE LAYOUT */
-    @media (max-width: 768px) {
-      body {
-        flex-direction: column;
-      }
-      .sidebar {
-        width: 100%;
-        height: auto;
-      }
-      .sidebar-menu {
-        display: flex;
-        flex-wrap: wrap;
-        padding: 5px 0;
-      }
-      .sidebar-menu li {
-        padding: 10px 15px;
-        font-size: 0.85rem;
-      }
-      .sidebar-brand {
-        padding: 15px;
-      }
-      .sidebar-footer {
-        display: none;
-      }
     }
   </style>
 </head>
 <body>
 
-  <!-- SIDEBAR KIRI (SET BAR) -->
+  <!-- 1. SETBAR / SIDEBAR KIRI -->
   <div class="sidebar">
-    <div class="sidebar-brand">
+    <div class="sidebar-brand-box">
       Sistem Pancasila
     </div>
-    <ul class="sidebar-menu">
-      <li class="menu-item active" onclick="bukaHalaman('beranda', this)">
+    
+    <ul class="sidebar-menu-list">
+      <li class="nav-item active" onclick="gantiHalaman('beranda', this)">
         <span>🏠 Beranda Utama</span>
       </li>
-      <li class="menu-item" onclick="bukaHalaman('materi', this)">
-        <span>📖 Materi Pembelajaran</span>
+      
+      <li class="nav-item" onclick="gantiHalaman('materi', this)">
+        <span>📖 Materi Kebangsaan</span>
       </li>
-      <li class="menu-item" onclick="bukaHalaman('kuis', this)">
-        <span>📝 Mulai Kuis Interaktif</span>
+      
+      <!-- DAFTAR KUIS PILIHAN LANGSUNG DI SETBAR -->
+      <div class="menu-section-title">Pilihan Kuis Aktif</div>
+      
+      <li class="nav-item kuis-pilihan" onclick="bukaKuisPilihan('pancasila-1', this)">
+        <span>📄 Kuis Pancasila Dasar</span>
       </li>
-      <li class="menu-item" id="menu-hasil" onclick="bukaHalaman('hasil', this)">
-        <span>📊 Hasil Evaluasi Kuis</span>
+      <li class="nav-item kuis-pilihan" onclick="bukaKuisPilihan('pancasila-2', this)">
+        <span>📄 Kuis Pengamalan Sila</span>
+      </li>
+      <li class="nav-item kuis-pilihan" onclick="bukaKuisPilihan('pancasila-3', this)">
+        <span>📄 Kuis Sejarah Negara</span>
+      </li>
+      
+      <div class="menu-section-title">Evaluasi</div>
+      <li class="nav-item" id="nav-hasil" onclick="gantiHalaman('hasil', this)">
+        <span>📊 Lembar Hasil Utama</span>
       </li>
     </ul>
-    <div class="sidebar-footer">
-      &copy; 2026 Admin Dashboard
+
+    <!-- LIVE SCORE MONITOR DI DALAM SETBAR -->
+    <div class="sidebar-result-box">
+      <div class="sidebar-result-title">Skor Kuis Terbaru:</div>
+      <div class="sidebar-score" id="setbarSkor">Belum Ada</div>
+    </div>
+
+    <div class="sidebar-footer-text">
+      &copy; 2026 Panel Evaluasi
     </div>
   </div>
 
-  <!-- AREA KONTEN UTAMA KANAN -->
-  <div class="main-container">
-    <div class="topbar">
-      <h2 id="page-title">Beranda Utama</h2>
+  <!-- 2. AREA KONTEN SEBELAH KANAN -->
+  <div class="content-container">
+    <div class="top-navigation-bar">
+      <h2 id="main-panel-title">Beranda Utama</h2>
     </div>
 
-    <div class="content-body">
+    <div class="view-panel-body">
       
-      <!-- Halaman 1: Beranda -->
-      <div id="page-beranda" class="page-panel active">
-        <div class="card">
-          <h3>Selamat Datang di Portal Edukasi</h3>
-          <p>Ini adalah website dashboard pembelajaran interaktif berbasis web untuk menanamkan wawasan kebangsaan. Anda dapat bernavigasi menggunakan menu bar di sebelah kiri untuk melihat materi, mengisi kuis, atau mengecek perolehan hasil pengerjaan Anda.</p>
-        </div>
-        <div class="card">
-          <h3>Statistik Pengguna</h3>
-          <p>Gunakan menu "Mulai Kuis Interaktif" untuk menguji pemahaman Anda. Begitu Anda selesai, riwayat penilaian otomatis terekam pada bilah evaluasi.</p>
+      <!-- Halaman: Beranda -->
+      <div id="panel-beranda" class="page-view-panel active">
+        <div class="content-card">
+          <h3>Selamat Datang di Portal Wawasan</h3>
+          <p>Silakan pilih salah satu daftar dari <strong>Pilihan Kuis Aktif</strong> yang tertera langsung pada setbar bagian kiri untuk memulai ujian pengerjaan secara langsung.</p>
         </div>
       </div>
 
-      <!-- Halaman 2: Materi Tambahan -->
-      <div id="page-materi" class="page-panel">
-        <div class="card">
-          <h3>Butir-Butir Pengalaman Pancasila</h3>
-          <p><strong>Sila 1: Ketuhanan Yang Maha Esa</strong><br>Mengembangkan sikap hormat menghormati dan bekerjasama antara pemeluk agama.</p>
-          <p><strong>Sila 2: Kemanusiaan yang Adil dan Beradab</strong><br>Mengakui persamaan derajat, persamaan hak, dan kewajiban asasi setiap manusia.</p>
-          <p><strong>Sila 3: Persatuan Indonesia</strong><br>Mampu menempatkan persatuan, kesatuan, serta kepentingan bangsa di atas kepentingan pribadi.</p>
+      <!-- Halaman: Materi -->
+      <div id="panel-materi" class="page-view-panel">
+        <div class="content-card">
+          <h3>Ringkasan Ideologi Negara</h3>
+          <p>Pancasila mengandung nilai-nilai luhur yang mengikat seluruh tumpah darah kebudayaan Indonesia dari sabang sampai merauke.</p>
         </div>
       </div>
 
-      <!-- Halaman 3: Tempat Kuis -->
-      <div id="page-kuis" class="page-panel">
-        <div class="quiz-frame-container">
-          <!-- Embed Google Apps Script Milik Anda -->
-          <iframe id="quizFrame" src="https://script.google.com/macros/s/AKfycbzu5yquWJuLW34b3nTOZbBHcpFB03nTap-ErxdbrgMijuwSfWAR7gbOvhk4haWkUJzH/exec"></iframe>
+      <!-- Halaman: Tempat Konten Kuis -->
+      <div id="panel-kuis" class="page-view-panel">
+        <div class="quiz-display-wrapper">
+          <!-- Link Google Apps Script Anda dipasang di sini -->
+          <iframe id="mainQuizIframe" src=""></iframe>
         </div>
       </div>
 
-      <!-- Halaman 4: Hasil Kuis -->
-      <div id="page-hasil" class="page-panel">
-        <div class="result-box" id="resultBox">
-          <div class="result-placeholder" id="placeholderText">
-            <p>Anda belum mengerjakan kuis. Silakan menuju menu kuis di sidebar terlebih dahulu untuk melihat hasil evaluasi di sini.</p>
-          </div>
-          <div id="realResult" style="display: none;">
-            <h3>Selamat! Anda Telah Menyelesaikan Kuis</h3>
-            <div class="score-badge" id="displaySkor">0 / 0</div>
-            <p id="feedbackText">Tetap semangat belajar wawasan kebangsaan!</p>
-          </div>
+      <!-- Halaman: Hasil Evaluasi Utama -->
+      <div id="panel-hasil" class="page-view-panel">
+        <div class="main-result-display">
+          <h3>Lembar Nilai Hasil Ujian</h3>
+          <div class="score-badge-circle" id="mainDisplaySkor">0 / 0</div>
+          <p>Nilai di atas disinkronkan secara realtime dengan indikator skor pada setbar kiri.</p>
         </div>
       </div>
 
     </div>
   </div>
 
-  <!-- MECHANISM SCRIPT DASHBOARD -->
+  <!-- KODE LOGIKA NAVIGASI & MONITORING SKOR -->
   <script>
-    // Fungsi Manajemen Navigasi Tab Sidebar
-    function bukaHalaman(pageId, element) {
-      // Sembunyikan seluruh halaman panel terlebih dahulu
-      const panels = document.querySelectorAll('.page-panel');
-      panels.forEach(panel => panel.classList.remove('active'));
+    // Menyimpan URL Google Apps Script Anda ke variabel tunggal
+    const SOURCE_URL_KUIS = "https://script.google.com/macros/s/AKfycbzu5yquWJuLW34b3nTOZbBHcpFB03nTap-ErxdbrgMijuwSfWAR7gbOvhk4haWkUJzH/exec";
 
-      // Nonaktifkan seluruh status aktif item menu sidebar
-      const menuItems = document.querySelectorAll('.menu-item');
-      menuItems.forEach(item => item.classList.remove('active'));
+    // Fungsi navigasi menu biasa
+    function gantiHalaman(panelId, menuElement) {
+      // Sembunyikan semua panel halaman kanan
+      const semuaPanel = document.querySelectorAll('.page-view-panel');
+      semuaPanel.forEach(panel => panel.classList.remove('active'));
 
-      // Tampilkan panel halaman yang dipilih
-      document.getElementById('page-' + pageId).classList.add('active');
+      // Matikan tanda aktif di seluruh item menu setbar
+      const semuaMenu = document.querySelectorAll('.nav-item');
+      semuaMenu.forEach(item => item.classList.remove('active'));
 
-      // Aktifkan menu sidebar yang diklik
-      element.classList.add('active');
+      // Tampilkan panel yang dituju
+      document.getElementById('panel-' + panelId).classList.add('active');
+      menuElement.classList.add('active');
 
-      // Ubah Judul Topbar secara dinamis
-      const titleMap = {
+      // Update teks judul di bagian atas kolom kanan
+      const judulHalaman = {
         'beranda': 'Beranda Utama',
-        'materi': 'Materi Pembelajaran Pancasila',
-        'kuis': 'Lembar Kerja Kuis Interaktif',
-        'hasil': 'Hasil Evaluasi Kuis'
+        'materi': 'Materi Kebangsaan',
+        'hasil': 'Lembar Hasil Utama'
       };
-      document.getElementById('page-title').innerText = titleMap[pageId];
+      if(judulHalaman[panelId]) {
+        document.getElementById('main-panel-title').innerText = judulHalaman[panelId];
+      }
     }
 
-    // Sistem Pintar Mendengarkan Data Pengiriman Skor dari Google Apps Script iframe
+    // Fungsi khusus ketika Kuis Pilihan di dalam setbar diklik
+    function bukaKuisPilihan(idKuis, menuElement) {
+      const semuaMenu = document.querySelectorAll('.nav-item');
+      semuaMenu.forEach(item => item.classList.remove('active'));
+      
+      menuElement.classList.add('active');
+      
+      const iframe = document.getElementById('mainQuizIframe');
+      
+      // Mengubah isi kontainer kanan sesuai kuis yang dipilih di setbar
+      if (idKuis === 'pancasila-1') {
+        iframe.src = SOURCE_URL_KUIS;
+        document.getElementById('main-panel-title').innerText = "Kuis Pancasila Dasar";
+      } else if (idKuis === 'pancasila-2') {
+        iframe.src = SOURCE_URL_KUIS + "?mode=pengamalan";
+        document.getElementById('main-panel-title').innerText = "Kuis Pengamalan Sila";
+      } else if (idKuis === 'pancasila-3') {
+        iframe.src = SOURCE_URL_KUIS + "?mode=sejarah";
+        document.getElementById('main-panel-title').innerText = "Kuis Sejarah Negara";
+      }
+
+      // Tampilkan panel kuis di sisi kanan
+      const semuaPanel = document.querySelectorAll('.page-view-panel');
+      semuaPanel.forEach(panel => panel.classList.remove('active'));
+      document.getElementById('panel-kuis').classList.add('active');
+    }
+
+    // Listener otomatis: Menangkap kiriman data skor dari dalam Kuis Apps Script
     window.addEventListener('message', function(event) {
-      // Menerima data evaluasi objek jika dikirim dari skrip kuis
       if (event.data && event.data.type === 'QUIZ_SUBMITTED') {
-        const skor = event.data.skor;
-        const total = event.data.total;
+        const nilaiSkor = event.data.skor;
+        const totalSoal = event.data.total;
         
-        // Update tampilan halaman hasil secara real-time
-        document.getElementById('placeholderText').style.display = 'none';
-        document.getElementById('realResult').style.display = 'block';
-        document.getElementById('displaySkor').innerText = skor + " / " + total;
+        // 1. TAMPILKAN HASILNYA DI SETBAR SEBELAH KIRI SEPERTI PERMINTAAN ANDA
+        document.getElementById('setbarSkor').innerText = nilaiSkor + " / " + totalSoal;
+        document.getElementById('setbarSkor').style.color = "#4caf50";
         
-        // Berikan notifikasi visual di sidebar agar user tahu hasil sudah masuk
-        const menuHasil = document.getElementById('menu-hasil');
-        menuHasil.style.backgroundColor = '#2e7d32';
-        menuHasil.style.color = '#ffffff';
-        setTimeout(() => {
-          menuHasil.style.backgroundColor = '';
-          menuHasil.style.color = '';
-        }, 2000);
+        // 2. Update juga tampilan data pada halaman utama kolom kanan
+        document.getElementById('mainDisplaySkor').innerText = nilaiSkor + " / " + totalSoal;
+        
+        // Beri highlight hijau instan di area skor setbar agar terlihat responsif
+        const boxSkor = document.querySelector('.sidebar-result-box');
+        boxSkor.style.borderColor = '#4caf50';
+        setTimeout(() => { boxSkor.style.borderColor = '#333352'; }, 2500);
       }
     });
   </script>
